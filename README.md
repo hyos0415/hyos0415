@@ -1,64 +1,64 @@
 # 장효성 · AI Engineer
 
-검색, 검증, 평가를 중심으로 AI 시스템을 설계합니다. 모델의 출력과 함께 실패 유형과 판단 경계를 다루며, 주로 Retrieval, LLM Evaluation, Guardrail, On-device AI, AI-native Workflow를 작업합니다.
+AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 확인한 뒤 도입하는 엔지니어입니다.
 
-## Selected Work
+**운영과 배포** Decision Radar 8주 운영 · Idea-autopsy 플러그인 배포 · Medical Mate 공개 데모 4주 운영 · nogo 서버 구축
 
-### Finance Verifier
+## Decision Radar
 
-금융 AI 답변을 Claim 단위로 분해하고, 잘못된 승인을 줄이기 위한 로컬 검증 서브에이전트입니다.
+2026.09 ~ 현재 · [저장소 →](https://github.com/hyos0415/decision-radar-core)
 
-LLM Evaluation · SLM · vLLM · Failure Analysis  
-[저장소 →](https://github.com/hyos0415/finance_verifier)
+**문제** 새 모델과 기법은 계속 나오지만, 무엇이 내 관심사와 프로젝트에 영향을 주는지 확인하기 어려웠음
 
-### FINeprint
+![Decision Radar의 쪼갠 문제 6단계](assets/decision-radar-flow.png)
 
-사용자 조건과 선호를 반영해 예·적금을 비교·추천하고, 적용된 조건과 추천 근거를 보여주는 시스템입니다.
+| 쪼갠 문제 | 어떻게 풀었나 |
+|---|---|
+| 관심사와 프로젝트 정하기 | 의존성 파일에서 쓰는 기술을 뽑아 맡은 역할(언어, 모델, 프레임워크, 유틸 등)에 따라 9등급으로 나눔 |
+| 소식 모으기 | 릴리스, 벤더 변경 기록, 보안 공지, Hugging Face 새 모델, 인기 오픈소스, Hacker News 화제를 매주 모아 주차별로 보관하고 재현할 수 있게 함 |
+| 영향 있는 소식 거르기 | 모델이 변화 종류를 분류하고 코드가 기술 등급과 대조함. 11월 셋째 주 3,094건을 30건으로 줄임 |
+| 검색 방식 비교하기 | 질문을 5가지 유형으로 나누고 검색 14가지를 같은 정답으로 비교함. 유형마다 맞는 검색이 다름을 확인함 |
+| 결정 초안 쓰기 | 에이전트가 근거와 다시 볼 조건을 담은 결정 기록 초안을 씀. 영향 범위는 코드가 채우고 채택은 사람이 정함 |
+| 채택한 결정 실험하기 | 채택한 결정을 대상 프로젝트 사본에서 실험하고, 통과하면 브랜치와 draft PR을 올림 |
 
-Financial AI · HITL · Local LLM · Evaluation  
-[저장소 →](https://github.com/hyos0415/fineprint)
+**결과** 레이더가 찾은 새 모델 Gemini 4를 Medical Mate 평가 88건으로 재 보고, 정확도는 같지만 7배 느리고 3~4배 비싸 도입을 보류함
 
-### Idea-autopsy
+**개발 방식** 마일스톤과 세부 목표로 나눠 루프를 돌린 하네스, 그래프 엔지니어링
 
-만들기 전에 기존 해결책을 탐색·판정하는 Claude Skill과, 판정문의 주장을 실제 도구 호출 로그와 대조하는 검증 Hook입니다.
+## 그 밖의 프로젝트
 
-AI-native Workflow · Tooling · Evaluation  
-[저장소 →](https://github.com/hyos0415/idea-autopsy)
+- [**Medical Mate**](https://github.com/Medical-Mate/AI) 의사와 대화하듯 물어 진료 전 증상을 정리해 주는 서비스 (llama.cpp, LoRA)
+- [**FINeprint**](https://github.com/hyos0415/fineprint) 광고 최고금리 대신 내가 실제로 받을 금리로 예적금을 비교하는 서비스 (llama.cpp, FastAPI)
+- [**Finance Verifier**](https://github.com/hyos0415/finance_verifier) AI의 금융 답변이 맞는지 작은 모델로 다시 확인하는 검증기 (vLLM, Langfuse)
+- [**Reranker Fine-tuning**](https://github.com/hyos0415/reranker_FT) 금융, 법률 질문에 맞는 문서를 검색 결과 위로 올리는 모델 (QLoRA)
+- [**News Arena**](https://github.com/hyos0415/KAG_LlamaIndex) 기자가 쓴 기사 초안이 실제 보도와 맞는지 확인하는 도구 (Airflow, Elasticsearch, LangGraph)
+- [**nogo**](https://github.com/Pleos-Project/nogo) 동승한 여행이 끝나면 운전자의 수고를 보여 주고 챙겨 줄 금액을 제안하는 차량용 앱 (팀 하네스, FastAPI)
+- [**Idea-autopsy**](https://github.com/hyos0415/idea-autopsy) 새로 만들기 전에 기존 AI 기능이나 도구로 해결되는지 먼저 따져 주는 도구 (Claude Code Skills, Hooks)
+- [**tech-wiki-skills**](https://github.com/hyos0415/tech-wiki-skills) AI와 나눈 기술 조사를 근거가 표시된 카드와 팩트체크한 블로그 글로 잇는 스킬 모음 (Claude Code Skills)
 
-### ODQA
+## 부스트캠프
 
-Sparse/Dense Hybrid Retrieval, RRF, Reranker를 결합하고 한국어 질의 특성을 반영한 검색 시스템입니다.
-
-Retrieval · Reranking · Korean NLP  
-[저장소 →](https://github.com/boostcampaitech8/pro-nlp-mrc-nlp-05/tree/develop)
-
-## More Projects
-
-### LLM / Agent
-
-- [수능형 문제풀이 Agent RAG](https://github.com/boostcampaitech8/pro-nlp-generationfornlp-nlp-05/tree/feature/ver-1/src_ver1/web_wiki) — 외부 지식 필요 여부를 라우팅하고 Wikipedia 검색·리랭킹으로 근거 수집
-- [ENE](https://github.com/boostcampaitech8/pro-nlp-finalproject-nlp-05) — MCP 도구 호출과 대화 기억 검색을 결합한 데스크톱 AI 비서
-- [News Arena](https://github.com/hyos0415/KAG_LlamaIndex) — 뉴스 수집·Hybrid Retrieval·Knowledge Graph를 결합한 기사 초안 검증 파이프라인
-
-### Modeling / Evaluation
-
-- [Korean Financial & Legal Reranker PEFT](https://github.com/hyos0415/reranker_FT) — QLoRA·Hard Negative Mining 기반 파인튜닝과 Evaluation Audit 기록
-
-### Vision / Embedded
-
-- [Django_finalproject](https://github.com/dongju97/Django_finalproject) — YOLOv5로 업로드 이미지의 객체를 탐지하고 사용자 선택 카테고리와 대조하는 Django 웹 프로젝트
+- [**ODQA**](https://github.com/boostcampaitech8/pro-nlp-mrc-nlp-05/tree/develop) 희소·밀집 하이브리드 검색과 리랭커를 결합한 한국어 질의응답, 비공개 리더보드 2위
+- [**수능형 문제풀이 Agent RAG**](https://github.com/boostcampaitech8/pro-nlp-generationfornlp-nlp-05/tree/feature/ver-1/src_ver1/web_wiki) 외부 지식이 필요한 문항만 Wikipedia 검색으로 보내는 라우팅 에이전트 (LangChain, LangGraph)
+- [**ENE**](https://github.com/boostcampaitech8/pro-nlp-finalproject-nlp-05) MCP 도구 호출과 대화 기억 검색을 결합한 데스크톱 AI 비서
 
 ## Core Stack
 
-- **Language** — Python
-- **Modeling / LLM** — PyTorch · Hugging Face · PEFT
-- **Retrieval / RAG / Agent** — Elasticsearch · ChromaDB · FAISS · LangChain · LangGraph
-- **Knowledge Graph / Data** — Neo4j · PostgreSQL
-- **Serving / Infra** — FastAPI · vLLM · llama.cpp · Docker · GCP · AWS
+| 분야 | 기술 |
+|---|---|
+| 하네스 설계 | Claude Code, Codex |
+| 에이전트 프레임워크 | LangChain, LangGraph |
+| 로컬 추론, 양자화 | llama.cpp, GGUF |
+| 파인튜닝 | QLoRA |
+| 검색 | Learned Sparse Retrieval, Dense Retrieval, Hybrid Search |
+| 데이터 파이프라인 | Airflow |
+| 백엔드 | Python, FastAPI, Docker |
 
 ## How I Work
 
-결과뿐 아니라 평가 기준, 실패 사례, 결론이 바뀐 이유를 저장소에 함께 남깁니다. 모델이 불안정한 영역은 Rule-based Guardrail이나 UX 경계로 분리합니다.
+1. 규칙과 검증을 설계합니다.
+2. 새 모델은 실험으로 확인한 뒤 도입합니다.
+3. 만든 것은 운영하며 고칩니다.
 
 ## Links
 
