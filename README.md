@@ -34,13 +34,8 @@ AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 
 - [**News Arena**](https://github.com/hyos0415/KAG_LlamaIndex) 기자가 쓴 기사 초안이 실제 보도와 맞는지 확인하는 도구 (Airflow, Elasticsearch, LangGraph)
 - [**nogo**](https://github.com/Pleos-Project/nogo) 동승한 여행이 끝나면 운전자의 수고를 보여 주고 챙겨 줄 금액을 제안하는 차량용 앱 (팀 하네스, FastAPI)
 - [**Idea-autopsy**](https://github.com/hyos0415/idea-autopsy) 새로 만들기 전에 기존 AI 기능이나 도구로 해결되는지 먼저 따져 주는 도구 (Claude Code Skills, Hooks)
+- [**수능형 문제풀이 Agent**](https://github.com/boostcampaitech8/pro-nlp-generationfornlp-nlp-05/tree/feature/ver-1/src_ver1/web_wiki) 외부 지식이 필요한 문항만 Wikipedia 검색으로 보내는 라우팅 에이전트 (LangChain, LangGraph)
 - [**tech-wiki-skills**](https://github.com/hyos0415/tech-wiki-skills) AI와 나눈 기술 조사를 근거가 표시된 카드와 팩트체크한 블로그 글로 잇는 스킬 모음 (Claude Code Skills)
-
-## 부스트캠프
-
-- [**ODQA**](https://github.com/boostcampaitech8/pro-nlp-mrc-nlp-05/tree/develop) 희소·밀집 하이브리드 검색과 리랭커를 결합한 한국어 질의응답, 비공개 리더보드 2위
-- [**수능형 문제풀이 Agent RAG**](https://github.com/boostcampaitech8/pro-nlp-generationfornlp-nlp-05/tree/feature/ver-1/src_ver1/web_wiki) 외부 지식이 필요한 문항만 Wikipedia 검색으로 보내는 라우팅 에이전트 (LangChain, LangGraph)
-- [**ENE**](https://github.com/boostcampaitech8/pro-nlp-finalproject-nlp-05) MCP 도구 호출과 대화 기억 검색을 결합한 데스크톱 AI 비서
 
 ## Core Stack
 
@@ -59,6 +54,10 @@ AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 
 1. 규칙과 검증을 설계합니다.
 2. 새 모델은 실험으로 확인한 뒤 도입합니다.
 3. 만든 것은 운영하며 고칩니다.
+
+## 교육
+
+- NAVER Boostcamp AI Tech 8기 NLP
 
 ## Links
 
