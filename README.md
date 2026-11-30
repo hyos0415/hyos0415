@@ -4,6 +4,18 @@ AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 
 
 **운영과 배포** Decision Radar 8주 운영 · Idea-autopsy 플러그인 배포 · Medical Mate 공개 데모 4주 운영 · nogo 서버 구축
 
+## Core Stack
+
+| 분야 | 기술 |
+|---|---|
+| 하네스 설계 | Claude Code, Codex |
+| 에이전트 프레임워크 | LangChain, LangGraph |
+| 로컬 추론, 양자화 | llama.cpp, GGUF |
+| 파인튜닝 | QLoRA |
+| 검색 | Learned Sparse Retrieval, Dense Retrieval, Hybrid Search |
+| 데이터 파이프라인 | Airflow |
+| 백엔드 | Python, FastAPI, Docker |
+
 ## Decision Radar
 
 2026.09 ~ 현재 · [저장소 →](https://github.com/hyos0415/decision-radar-core)
@@ -35,19 +47,8 @@ AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 
 - [**nogo**](https://github.com/Pleos-Project/nogo) 동승한 여행이 끝나면 운전자의 수고를 보여 주고 챙겨 줄 금액을 제안하는 차량용 앱 (팀 하네스, FastAPI)
 - [**Idea-autopsy**](https://github.com/hyos0415/idea-autopsy) 새로 만들기 전에 기존 AI 기능이나 도구로 해결되는지 먼저 따져 주는 도구 (Claude Code Skills, Hooks)
 - [**수능형 문제풀이 Agent**](https://github.com/boostcampaitech8/pro-nlp-generationfornlp-nlp-05/tree/feature/ver-1/src_ver1/web_wiki) 외부 지식이 필요한 문항만 Wikipedia 검색으로 보내는 라우팅 에이전트 (LangChain, LangGraph)
+- [**ODQA**](https://github.com/boostcampaitech8/pro-nlp-mrc-nlp-05/tree/develop) 질문에 맞는 위키 문서를 찾는 한국어 질의응답 대회 프로젝트, 검색 단계 담당 (Hybrid Search, Reranker)
 - [**tech-wiki-skills**](https://github.com/hyos0415/tech-wiki-skills) AI와 나눈 기술 조사를 근거가 표시된 카드와 팩트체크한 블로그 글로 잇는 스킬 모음 (Claude Code Skills)
-
-## Core Stack
-
-| 분야 | 기술 |
-|---|---|
-| 하네스 설계 | Claude Code, Codex |
-| 에이전트 프레임워크 | LangChain, LangGraph |
-| 로컬 추론, 양자화 | llama.cpp, GGUF |
-| 파인튜닝 | QLoRA |
-| 검색 | Learned Sparse Retrieval, Dense Retrieval, Hybrid Search |
-| 데이터 파이프라인 | Airflow |
-| 백엔드 | Python, FastAPI, Docker |
 
 ## How I Work
 
@@ -57,7 +58,10 @@ AI 에이전트의 규칙과 검증을 설계하고, 새 모델은 실험으로 
 
 ## 교육
 
+- 원티드 AI Native 커리어캠프 1기
 - NAVER Boostcamp AI Tech 8기 NLP
+- 경기도청 GCP 기반 AI 인재양성 교육
+- KB IT's Your Life 2기
 
 ## Links
 
